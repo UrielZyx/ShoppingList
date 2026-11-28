@@ -4,8 +4,8 @@ Question: which format do we write end-to-end scenarios in? Candidates: (1) YAML
 Both reference scenarios use `shares ... with ...` instead of the old `invites`: invite links were dropped from the plans (#11). Items and sharing are beyond the walking skeleton and are only here to show scale.
 
 ## Run it
-- YAML and JSON candidates (needs Python with `pyyaml` and `jsonschema`): `python3 run.py scenarios/yaml/*.yaml scenarios/json/*.json scenarios/broken/*.yaml`. The "broken" ones are expected to print `INVALID`.
-- C# candidate (not built where this was written; expect small compile fixes): `python3 serve_stub.py` in one terminal, then `cd csharp && dotnet run -- http://localhost:8080`.
+- YAML and JSON candidates (needs Python with `pyyaml` and `jsonschema`): `python3 run.py "scenarios/yaml/*.yaml" "scenarios/json/*.json" "scenarios/broken/*.yaml"` (`py` on Windows)`. The "broken" ones are expected to print `INVALID`.
+- C# candidate (built and fixed by the owner on net11.0): `python3 serve_stub.py` in one terminal and leave it running (it must be up first), then `cd csharp && dotnet run` in another. The address is 127.0.0.1, not `localhost`, which can resolve to IPv6 on Windows.
 
 ## Try this in your IDE (the real comparison)
 Open each file, then:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PROTOTYPE runner for the YAML/JSON candidates: schema check, cross-reference check, then execute against the stub API.
 Usage: python3 run.py scenarios/yaml/*.yaml scenarios/json/*.json scenarios/broken/*.yaml"""
-import sys, json, pathlib, uuid, urllib.request, urllib.error
+import sys, json, glob, pathlib, uuid, urllib.request, urllib.error
 import yaml, jsonschema
 import stub_api
 
@@ -73,10 +73,11 @@ def execute(doc, api):
 
 if __name__ == "__main__":
     api = Api(stub_api.start()); failed = 0
-    for path in sys.argv[1:]:
+    paths = [q for a in sys.argv[1:] for q in (sorted(glob.glob(a)) or [a])]   # PowerShell does not expand globs
+    for path in paths:
         doc = load(path); errs = schema_errors(doc)
         if not errs: errs = cross_ref_errors(doc)
         if errs: print(f"INVALID  {path}"); [print("           " + e) for e in errs]; failed += 1; continue
         try: execute(doc, api); print(f"PASS     {path}")
         except AssertionError as e: print(f"FAIL     {path}: {e}"); failed += 1
-    sys.exit(1 if failed and not any("broken" in p for p in sys.argv[1:]) else 0)
+    sys.exit(1 if failed and not any("broken" in p for p in paths) else 0)

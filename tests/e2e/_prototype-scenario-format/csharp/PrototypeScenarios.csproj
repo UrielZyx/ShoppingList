@@ -1,8 +1,8 @@
-<!-- PROTOTYPE, UNBUILT: written in a sandbox without the .NET SDK. Expect small compile fixes. Run: dotnet run -- http://localhost:PORT -->
+<!-- PROTOTYPE. Run: dotnet run (stub API address as the first argument, default http://127.0.0.1:8080) -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>

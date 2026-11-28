@@ -1,5 +1,5 @@
 // PROTOTYPE, UNBUILT. The two reference scenarios as plain C#.
-var baseUrl = args.FirstOrDefault() ?? "http://localhost:8080";
+var baseUrl = args.FirstOrDefault() ?? "http://127.0.0.1:8080";
 
 async Task OwnerDeletesAList()
 {
