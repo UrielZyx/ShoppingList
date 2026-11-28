@@ -17,7 +17,7 @@ public class Actor
     private async Task<string> IdOf(ListRef list)
     {
         var lists = await _http.GetFromJsonAsync<List<ListDto>>("/lists") ?? [];
-        return lists.Single(l => l.Name == list.Name).Id;
+        return (lists.SingleOrDefault(l => l.Name == list.Name) ?? throw new Exception($"{Alias} has no list named {list.Name}")).Id;
     }
     public async Task<ListRef> HasList(string name, params string[] items)
     {

@@ -13,8 +13,9 @@ Open each file, then:
 2. In `scenarios/yaml/partner-marks-items-purchased.yaml`: add a new line after `actor: Dana,` and press Ctrl+Space: do verbs and their keys complete? Hover a verb: is the description shown?
 3. Same in the `.json` copies (the `$schema` key at the top points at the schema).
 4. `broken/3-undeclared-actor.yaml` and `4-list-not-created.yaml` pass the schema. Does the editor say anything? (Only the runner's cross-reference check catches them, and only when run.)
-5. In `csharp/Program.cs`: type a new step on `dana.` and look at completion, hover and error messages. Rename a step method and see how far the compiler follows.
-6. Skim the two reference scenarios as a diff reviewer would. Which one would you rather review when 40 lines change?
+5. `csharp/CompileProbes.cs`: uncomment the `#define` line and compare with the four broken YAML files (typo, wrong type, undeclared actor, list used before it exists). The two runtime probes at the end of `Program.cs` print `expected FAIL`.
+6. In `csharp/Program.cs`: type a new step on `dana.` and look at completion, hover and error messages. Rename a step method and see how far the compiler follows.
+7. Skim the two reference scenarios as a diff reviewer would. Which one would you rather review when 40 lines change?
 
 ## Observed here (verified by running)
 - The two YAML and two JSON scenarios pass against the stub API; the four broken ones are rejected; a scenario with a wrong expectation fails with a readable message.
