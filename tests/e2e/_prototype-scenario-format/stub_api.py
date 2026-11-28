@@ -11,12 +11,22 @@ class H(BaseHTTPRequestHandler):
         self.send_response(code); self.send_header("Content-Type", "application/json"); self.end_headers()
         if body is not None: self.wfile.write(json.dumps(body).encode())
     def _body(self):
+        if "chunked" in (self.headers.get("Transfer-Encoding") or "").lower():   # newer .NET sends chunked bodies
+            raw = b""
+            while True:
+                size = int(self.rfile.readline().strip().split(b";")[0] or b"0", 16)
+                if size == 0: self.rfile.readline(); break
+                raw += self.rfile.read(size); self.rfile.readline()
+            return json.loads(raw) if raw else {}
         n = int(self.headers.get("Content-Length") or 0)
         return json.loads(self.rfile.read(n)) if n else {}
     def _visible(self, lid, user):
         l = LISTS.get(lid)
         return l if l and (l["owner"] == user or user in l["members"]) else None   # "not found", never "forbidden"
     def _route(self, method):
+        try: self._route2(method)
+        except (KeyError, ValueError) as e: self._send(400, {"error": f"bad request: {e}"})
+    def _route2(self, method):
         user = self.headers.get("X-Actor"); parts = self.path.strip("/").split("/")
         if not user: return self._send(401, {"error": "unauthenticated"})
         if parts == ["lists"] and method == "POST":

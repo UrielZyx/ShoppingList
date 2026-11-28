@@ -3,5 +3,5 @@ import stub_api, time
 from http.server import ThreadingHTTPServer
 import threading
 srv = ThreadingHTTPServer(("127.0.0.1", 8080), stub_api.H)
-print("stub API on http://localhost:8080 (Ctrl+C to stop)")
+print("stub API on http://127.0.0.1:8080 (Ctrl+C to stop)")
 srv.serve_forever()
