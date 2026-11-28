@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schema/scenario.schema.json",
+  "scenario": "Owner deletes a list",
+  "steps": [
+    { "actor": "Dana", "hasList": "Groceries" },
+    { "actor": "Dana", "deletes": "Groceries" },
+    { "actor": "Dana", "seesNoLists": true }
+  ]
+}

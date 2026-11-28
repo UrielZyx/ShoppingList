@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/scenario.schema.json",
+  "scenario": "Partner marks items purchased and the owner sees them",
+  "actors": ["Dana", "Eli", "Frank"],
+  "steps": [
+    { "actor": "Dana", "hasList": "Groceries", "items": ["Milk", "Bread", "Eggs"] },
+    { "actor": "Dana", "shares": "Groceries", "with": "Eli" },
+    { "actor": "Eli", "marksPurchased": ["Milk", "Eggs"], "in": "Groceries" },
+    { "actor": "Dana", "sees": "Groceries", "unpurchased": ["Bread"], "purchased": ["Milk", "Eggs"] },
+    { "actor": "Dana", "unmarksPurchased": ["Milk"], "in": "Groceries" },
+    { "actor": "Dana", "sees": "Groceries", "unpurchased": ["Milk", "Bread"], "purchased": ["Eggs"] },
+    { "actor": "Eli", "sees": "Groceries", "unpurchased": ["Milk", "Bread"], "purchased": ["Eggs"] },
+    { "actor": "Frank", "seesNoLists": true }
+  ]
+}

@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schema/scenario.schema.json
+# PROBE: items must be a list, not a string; lowercase actor name breaks the alias pattern.
+scenario: Wrong value types
+steps:
+  - { actor: dana, hasList: Groceries, items: Milk }

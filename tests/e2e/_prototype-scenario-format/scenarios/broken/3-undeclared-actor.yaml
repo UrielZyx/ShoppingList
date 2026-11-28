@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schema/scenario.schema.json
+# PROBE: valid per the schema, but Eli is not in 'actors'. Only the runner's cross-reference check can catch this.
+scenario: Actor not declared
+actors: [Dana]
+steps:
+  - { actor: Dana, hasList: Groceries }
+  - { actor: Eli, seesNoLists: true }

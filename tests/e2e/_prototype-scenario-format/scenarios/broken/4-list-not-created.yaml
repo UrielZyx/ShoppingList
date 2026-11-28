@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schema/scenario.schema.json
+# PROBE: valid per the schema, but Groceries was never created or shared. Cross-reference check again.
+scenario: List used before it exists
+steps:
+  - { actor: Dana, deletes: Groceries }

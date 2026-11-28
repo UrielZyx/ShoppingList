@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schema/scenario.schema.json
+# PROBE: 'delets' is a typo. What does the editor say? What does the runner say?
+scenario: Typo in a step key
+steps:
+  - { actor: Dana, hasList: Groceries }
+  - { actor: Dana, delets: Groceries }
