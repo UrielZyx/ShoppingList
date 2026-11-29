@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schema/scenario.schema.json",
+  "scenario": "List used before it exists",
+  "steps": [
+    {
+      "actor": "Dana",
+      "deletes": "Groceries"
+    }
+  ]
+}

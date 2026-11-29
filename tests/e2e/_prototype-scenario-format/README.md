@@ -9,7 +9,7 @@ Both reference scenarios use `shares ... with ...` instead of the old `invites`:
 
 ## Try this in your IDE (the real comparison)
 Open each file, then:
-1. `scenarios/broken/1-typo-in-key.yaml` and `2-wrong-type.yaml`: does the editor underline the problem, and what does the message say? (the runner's message, for reference, is "is not valid under any of the given schemas": the schema's `oneOf` hides which step shape was meant).
+1. `scenarios/broken/1-typo-in-key` and `2-wrong-type` (YAML and JSON copies): does the editor underline the problem, and what does the message say? (the runner's message, for reference, is "is not valid under any of the given schemas": the schema's `oneOf` hides which step shape was meant).
 2. In `scenarios/yaml/partner-marks-items-purchased.yaml`: add a new line after `actor: Dana,` and press Ctrl+Space: do verbs and their keys complete? Hover a verb: is the description shown?
 3. Same in the `.json` copies (the `$schema` key at the top points at the schema).
 4. `broken/3-undeclared-actor.yaml` and `4-list-not-created.yaml` pass the schema. Does the editor say anything? (Only the runner's cross-reference check catches them, and only when run.)

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/scenario.schema.json",
+  "scenario": "Wrong value types",
+  "steps": [
+    {
+      "actor": "dana",
+      "hasList": "Groceries",
+      "items": "Milk"
+    }
+  ]
+}

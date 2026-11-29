@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema/scenario.schema.json",
+  "scenario": "Actor not declared",
+  "actors": [
+    "Dana"
+  ],
+  "steps": [
+    {
+      "actor": "Dana",
+      "hasList": "Groceries"
+    },
+    {
+      "actor": "Eli",
+      "seesNoLists": true
+    }
+  ]
+}

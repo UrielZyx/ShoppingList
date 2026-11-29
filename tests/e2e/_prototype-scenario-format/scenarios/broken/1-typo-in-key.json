@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/scenario.schema.json",
+  "scenario": "Typo in a step key",
+  "steps": [
+    {
+      "actor": "Dana",
+      "hasList": "Groceries"
+    },
+    {
+      "actor": "Dana",
+      "delets": "Groceries"
+    }
+  ]
+}
