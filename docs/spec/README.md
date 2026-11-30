@@ -71,6 +71,8 @@ GLOSSARY.md  AGENTS.md  TESTING.md
 - **Errors:** every 4xx and 5xx is `application/problem+json` with a stable `code` and a `traceId`. A list the caller cannot access is always 404 `not-found`, never 403.
 - **No secrets in logs, traces, images or the repository; no email addresses in logs.**
 
+Code snippets in the slices illustrate the step vocabulary; the final method names settle at implementation, as long as they follow the glossary.
+
 ## Assumptions I introduced (not decided in a ticket: confirm or change at implementation)
 
 - The CLI prints human-readable output by default and a stable machine-readable form with `--json` (the CLI is meant as a first-class client). 

@@ -14,7 +14,7 @@
 6. **Deploy workflow** on merge to `main` (serialized): compute the next version (the latest tag bumped by the highest `release:*` label among pull requests merged since that tag; `none` ignored, and a `none`-only change creates no version and no deploy); build; deploy over SSH; post-deploy smoke test against the live site; **only then** create the git tag `vX.Y.Z` and the GitHub Release (notes from the pull request titles). A failed deploy creates no tag. Plus a manual workflow that redeploys any earlier commit SHA.
 7. **Infrastructure workflow:** when a merge changes `infra/`, run `tofu plan`; apply automatically if nothing would be destroyed or replaced; otherwise wait for the owner's approval through a GitHub environment (the owner is the required reviewer). A scheduled daily plan opens one issue if reality drifted from the code. Infra-only changes are labelled `release:none`.
 8. **DNS and TLS:** a free DuckDNS subdomain pointing at the VM; Caddy obtains the certificate. The workflow that creates a VM updates DuckDNS itself with the token held in CI; the VM never holds the token.
-9. **Secrets in CI** (`production` environment, main only): deploy SSH private key, OCI API key for the provisioning user, R2 token for the state bucket, the state encryption key, DuckDNS token. See the [secrets runbook](../runbooks/secrets-and-rotation.md).
+9. **Secrets in CI** (`production` environment, main only): deploy SSH private key, OCI API key for the provisioning user, R2 token for the state bucket, the state encryption key, DuckDNS token. See the [secrets runbook](../../runbooks/secrets-and-rotation.md).
 
 ## Out of scope
 
