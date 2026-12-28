@@ -14,7 +14,7 @@ A personal shopping-list app (web app and CLI), built as a walking skeleton firs
 ## Testing rules (summary of `TESTING.md`)
 
 - Test **behaviour a person or client can observe**, never implementation.
-- Scenarios are written once in plain C# over the glossary step vocabulary and run through the API, CLI and browser drivers; **steps only, no logic**; no mocks of our own code; fresh unique actors per scenario.
+- Scenarios are written once in plain C# over the glossary step vocabulary and run through the API, CLI and browser drivers; **steps only, no hidden logic** (loops over generated values are fine; computing expectations in a loop is not); no mocks of our own code; fresh unique actors per scenario.
 - Do **not** assert a stored database value to prove behaviour; run the operation that depends on it.
 - Do **not** write parameterized tests that recompute the expectation with `if`; carry the expected result as data.
 - No fixed sleeps: poll for the observable condition with a timeout.

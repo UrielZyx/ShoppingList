@@ -12,7 +12,10 @@ End-to-end scenarios against a real, running system (the backend in Docker Compo
 
 - Written **once**, run through swappable **drivers**: API, CLI and browser. A scenario never knows which driver runs it.
 - Written as plain C# methods over a small **step vocabulary**: an `Actor` with methods named after the [glossary](GLOSSARY.md) (`HasList`, `Deletes`, `SeesNoLists`, later `MarksPurchased`, `Sees`). Every step method has an XML `<summary>` so hover documentation works.
-- **Steps only.** A scenario contains no `if`, no loops, no helper logic outside the vocabulary. If you need logic, you are adding a step.
+- **Steps only, no hidden logic.** A scenario reads as a sequence of steps. It has no `if` that decides what gets checked and no helper logic outside the vocabulary; if you need logic, you are adding a step.
+  - **Repetition is allowed when it is the point of the test**, e.g. "create 20 lists with random names". Such a loop may use randomly generated values and keep them in a plain collection to assert against what the product returned.
+  - **Not allowed: a loop that computes the expectation.** Do not derive expected results from the loop index or re-implement the product's logic to predict the outcome. The expectation is what you recorded while acting (the values you generated and sent), never something recalculated.
+  - Seed the random generator and log the seed, so a failure can be reproduced.
 - **Strict:** mostly happy paths plus a few failure paths, only public observable behaviour, **no mocks of our own code**. Only external boundaries are faked (Google is replaced by the test OIDC provider).
 - **Isolated:** every scenario uses fresh, uniquely named actors leased from a seeded pool; an alias such as "Dana" is scenario-scoped. Nothing is shared between scenarios, and nothing is cleaned up by reaching into the database.
 - **Real sign-in everywhere:** all drivers sign in through the real flow against the test provider. There is no login bypass.
@@ -47,7 +50,7 @@ Component tests (Vitest and Testing Library, acting through roles, labels and vi
 3. **Mocking our own code in the main suite.** Only external boundaries are faked.
 4. **Fixed sleeps.** Wait by polling for the observable condition, with a timeout.
 5. **Shared actors or shared state** between scenarios.
-6. **Logic in a scenario** (`if`, loops, helpers outside the vocabulary).
+6. **Hidden logic in a scenario** (an `if` that picks what to assert, helpers outside the vocabulary, or a loop that computes the expected result from its index instead of from recorded values).
 7. **Skipping a test without a link to its tracking issue.**
 8. **Tests that pass because the assertion is missing or vacuous** (a scenario that never checks what the title promises).
 
