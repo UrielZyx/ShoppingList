@@ -11,7 +11,7 @@
 3. **Architecture coverage:** pull requests run the stack on native arm64 runners (the production architecture); the nightly run adds an **amd64 smoke** on a normal x86 runner (the stack starts, the health check passes, one scenario) so the AMD micro fallback stays healthy.
 4. **Mutation testing:** Stryker.NET on the backend as a **weekly** scheduled workflow, **report only, never a gate**, running the unit tests (not the end-to-end suite). Reassess the cadence when a run approaches GitHub's six-hour job limit (standard runners are free on public repositories). TypeScript mutation testing waits until the web app has real logic.
 5. **Flaky-test mechanics** (policy in [`TESTING.md`](../../../TESTING.md)): a lint rule rejects a skipped test without a link to its tracking issue; the nightly issue lists quarantined tests so they are not forgotten.
-6. **Analyzers:** Roslyn analyzer rules for the mechanical smells where an off-the-shelf rule exists (for example `if` inside a parameterized test); a rule or review check that scenarios contain steps only (no `if`, loops or helpers outside the step vocabulary).
+6. **Analyzers:** Roslyn analyzer rules for the mechanical smells where an off-the-shelf rule exists (for example `if` inside a parameterized test); a rule or review check that scenarios have no hidden logic (no `if` that picks what to assert, no helpers outside the step vocabulary, no loop that computes the expected result from its index; loops over generated values are allowed, see TESTING.md).
 
 ## Out of scope
 
